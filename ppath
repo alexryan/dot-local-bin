@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+import os
+import sys
+
+def pretty_print_path():
+    # Retrieve the PATH environment variable
+    path_env = os.environ.get('PATH')
+
+    if not path_env:
+        print("Error: PATH environment variable is not set.")
+        sys.exit(1)
+
+    # Split the path using the platform-specific separator (':' on Linux)
+    path_list = path_env.split(os.pathsep)
+
+    # Header for the output
+    print(f"{'Index':<5} | {'Directory Path'}")
+    print("-" * 60)
+
+    # Enumerate and print
+    for index, directory in enumerate(path_list, 1):
+        # Display index and path; handle empty entries if they exist
+        display_path = directory if directory else "<Empty Entry (Current Directory)>"
+        print(f"{index:<5} | {display_path}")
+
+if __name__ == "__main__":
+    pretty_print_path()
+
